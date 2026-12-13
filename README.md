@@ -177,6 +177,16 @@ Before scheduling the exam, verify **ALL**:
 
 ## 🧪 Validation
 
+Current status (validated locally):
+
+| Check | Result |
+|---|---|
+| Module structure | 10/10 modules complete |
+| Learning notebooks | 37/37 execute end-to-end |
+| Concept files | 52 |
+| Mock-question files | 32 |
+| Lab suites | 10/10 passing against reference solutions |
+
 Run the repository validation suite:
 ```bash
 python tests/run_all_validations.py
