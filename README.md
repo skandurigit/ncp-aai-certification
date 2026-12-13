@@ -12,7 +12,6 @@ A comprehensive, well-organized learning repository for the NVIDIA NCP-AAI certi
 | **Total Domains** | 10 |
 | **Domains Covered** | 10 |
 | **Level** | Intermediate |
-| **Prerequisites** | 2-3 years AI/ML experience |
 | **Target Score** | 85%+ practice questions, 70%+ lab rubrics |
 
 ## 📚 Module Structure
