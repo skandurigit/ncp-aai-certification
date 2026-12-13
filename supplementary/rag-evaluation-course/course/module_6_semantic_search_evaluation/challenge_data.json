@@ -1,0 +1,197 @@
+{
+  "specification": {
+    "title": "Hybrid Search System Evaluation Challenge",
+    "description": "\n    You are a search engineer at a company with a legacy BM25-based search system.\n    Users are complaining that the search doesn't understand their intent and misses\n    relevant documents when they use different terminology.\n    \n    Your task is to:\n    1. Evaluate the current BM25 system to quantify the problems\n    2. Implement a semantic search alternative using embeddings\n    3. Build a hybrid system combining both approaches\n    4. Evaluate all three systems and recommend the best approach\n    5. Optimize the chosen system based on evaluation results\n    \n    You'll work with a real dataset and use LLM-as-a-Judge for evaluation.\n    ",
+    "objectives": [
+      "Evaluate legacy BM25 system with modern metrics",
+      "Implement semantic search using NVIDIA NIM embeddings",
+      "Build hybrid search with Reciprocal Rank Fusion",
+      "Compare all three approaches quantitatively",
+      "Generate optimization recommendations based on data"
+    ],
+    "requirements": [
+      "Implement BM25 search (can use existing library like rank_bm25)",
+      "Implement vector search using NVIDIA NV-Embed-v2",
+      "Implement hybrid fusion using RRF or weighted combination",
+      "Evaluate using Context Precision, Recall, and Relevance",
+      "Create comparison report with visualizations",
+      "Provide optimization suggestions with expected impact",
+      "Document your methodology and findings"
+    ],
+    "deliverables": [
+      "Python notebook or script with all implementations",
+      "Evaluation results for all three systems (BM25, Vector, Hybrid)",
+      "Comparison report with metric tables and charts",
+      "Optimization recommendations document",
+      "README explaining your approach and findings"
+    ],
+    "evaluation_rubric": {
+      "Implementation (40 points)": {
+        "BM25 Search": "10 points - Correctly implements BM25 ranking",
+        "Vector Search": "10 points - Uses embeddings and similarity search",
+        "Hybrid Fusion": "10 points - Properly combines results from both systems",
+        "Code Quality": "10 points - Clean, documented, well-structured code"
+      },
+      "Evaluation (30 points)": {
+        "Metric Computation": "10 points - Correctly computes precision, recall, relevance",
+        "LLM-as-a-Judge": "10 points - Uses LLM for semantic relevance assessment",
+        "Comparative Analysis": "10 points - Fair comparison across all systems"
+      },
+      "Analysis (20 points)": {
+        "Insights": "10 points - Identifies strengths/weaknesses of each approach",
+        "Recommendations": "10 points - Data-driven optimization suggestions"
+      },
+      "Documentation (10 points)": {
+        "Clarity": "5 points - Clear explanation of methodology",
+        "Completeness": "5 points - All findings documented"
+      }
+    },
+    "bonus_tasks": [
+      "+5 points: Implement query classification to route queries intelligently",
+      "+5 points: Add re-ranking stage with cross-encoder",
+      "+5 points: Implement A/B testing simulation",
+      "+10 points: Deploy as API and create simple UI"
+    ],
+    "estimated_time": "4-6 hours"
+  },
+  "dataset": {
+    "documents": [
+      {
+        "id": "doc_001",
+        "title": "Introduction to Machine Learning",
+        "content": "Machine learning is a subset of artificial intelligence that enables computers to learn from data without explicit programming. It uses statistical techniques to give computers the ability to learn patterns."
+      },
+      {
+        "id": "doc_002",
+        "title": "Deep Learning Fundamentals",
+        "content": "Deep learning is a specialized branch of machine learning that uses neural networks with multiple layers. These networks can learn hierarchical representations of data."
+      },
+      {
+        "id": "doc_003",
+        "title": "Natural Language Processing",
+        "content": "NLP is a field of AI focused on enabling computers to understand, interpret, and generate human language. It combines linguistics with machine learning techniques."
+      },
+      {
+        "id": "doc_004",
+        "title": "Computer Vision Applications",
+        "content": "Computer vision enables machines to interpret visual information from images and videos. Applications include object detection, facial recognition, and autonomous vehicles."
+      },
+      {
+        "id": "doc_005",
+        "title": "Reinforcement Learning",
+        "content": "Reinforcement learning trains agents to make decisions by rewarding desired behaviors and punishing undesired ones. It's used in robotics, game playing, and autonomous systems."
+      },
+      {
+        "id": "doc_006",
+        "title": "Supervised Learning Methods",
+        "content": "Supervised learning uses labeled training data where each example has a known output. Common algorithms include linear regression, decision trees, and support vector machines."
+      },
+      {
+        "id": "doc_007",
+        "title": "Unsupervised Learning Techniques",
+        "content": "Unsupervised learning discovers patterns in unlabeled data through clustering, dimensionality reduction, and anomaly detection. K-means and PCA are popular algorithms."
+      },
+      {
+        "id": "doc_008",
+        "title": "Transfer Learning",
+        "content": "Transfer learning applies knowledge gained from one task to improve performance on a related task. It's especially useful when training data is limited."
+      },
+      {
+        "id": "doc_009",
+        "title": "Generative AI Models",
+        "content": "Generative AI creates new content like text, images, and code. Large language models like GPT and image generators like DALL-E are examples of generative AI."
+      },
+      {
+        "id": "doc_010",
+        "title": "RAG Systems",
+        "content": "Retrieval-Augmented Generation combines information retrieval with language model generation. It grounds LLM responses in retrieved documents to reduce hallucination."
+      },
+      {
+        "id": "doc_011",
+        "title": "Vector Databases",
+        "content": "Vector databases store and retrieve high-dimensional embeddings efficiently. They enable semantic search by finding similar vectors using distance metrics."
+      },
+      {
+        "id": "doc_012",
+        "title": "BM25 Ranking Algorithm",
+        "content": "BM25 is a probabilistic ranking function used in information retrieval. It ranks documents based on query term frequency and document length normalization."
+      },
+      {
+        "id": "doc_013",
+        "title": "Embeddings and Semantic Search",
+        "content": "Embeddings represent text as dense vectors that capture semantic meaning. Semantic search uses these embeddings to find conceptually similar documents beyond keyword matching."
+      },
+      {
+        "id": "doc_014",
+        "title": "Hybrid Search Systems",
+        "content": "Hybrid search combines keyword-based and semantic search approaches. It leverages the precision of keyword matching with the semantic understanding of vector search."
+      },
+      {
+        "id": "doc_015",
+        "title": "Evaluation Metrics for Search",
+        "content": "Search systems are evaluated using metrics like precision, recall, NDCG, and MRR. Modern approaches also use LLM-as-a-Judge for semantic relevance assessment."
+      }
+    ],
+    "test_queries": [
+      {
+        "query": "How do computers learn from data?",
+        "ground_truth_doc_ids": [
+          "doc_001",
+          "doc_006"
+        ],
+        "query_type": "conceptual"
+      },
+      {
+        "query": "neural networks with multiple layers",
+        "ground_truth_doc_ids": [
+          "doc_002"
+        ],
+        "query_type": "exact_match"
+      },
+      {
+        "query": "AI that understands human language",
+        "ground_truth_doc_ids": [
+          "doc_003"
+        ],
+        "query_type": "semantic"
+      },
+      {
+        "query": "learning through rewards and penalties",
+        "ground_truth_doc_ids": [
+          "doc_005"
+        ],
+        "query_type": "semantic"
+      },
+      {
+        "query": "BM25 algorithm",
+        "ground_truth_doc_ids": [
+          "doc_012"
+        ],
+        "query_type": "exact_match"
+      },
+      {
+        "query": "combining retrieval with generation",
+        "ground_truth_doc_ids": [
+          "doc_010"
+        ],
+        "query_type": "semantic"
+      },
+      {
+        "query": "semantic search embeddings",
+        "ground_truth_doc_ids": [
+          "doc_013",
+          "doc_011"
+        ],
+        "query_type": "mixed"
+      },
+      {
+        "query": "keyword and vector search together",
+        "ground_truth_doc_ids": [
+          "doc_014"
+        ],
+        "query_type": "semantic"
+      }
+    ]
+  },
+  "implementation_template": "\n# Hybrid Search System Evaluation Challenge\n# Your Name\n# Date\n\n## Part 1: BM25 Implementation\n\n```python\nfrom rank_bm25 import BM25Okapi\nimport numpy as np\n\ndef implement_bm25_search(query: str, documents: List[Dict]) -> List[Dict]:\n    '''\n    Implement BM25 search.\n    \n    TODO:\n    1. Tokenize documents\n    2. Create BM25 index\n    3. Search and rank results\n    4. Return top 10 results with scores\n    '''\n    pass\n```\n\n## Part 2: Vector Search Implementation\n\n```python\nfrom sentence_transformers import SentenceTransformer\n\ndef implement_vector_search(query: str, documents: List[Dict]) -> List[Dict]:\n    '''\n    Implement semantic search using embeddings.\n    \n    TODO:\n    1. Load NVIDIA NV-Embed-v2 or similar model\n    2. Embed query and documents\n    3. Compute cosine similarity\n    4. Return top 10 results with scores\n    '''\n    pass\n```\n\n## Part 3: Hybrid Fusion\n\n```python\ndef reciprocal_rank_fusion(\n    bm25_results: List[Dict],\n    vector_results: List[Dict],\n    k: int = 60\n) -> List[Dict]:\n    '''\n    Combine results using RRF.\n    \n    TODO:\n    1. Implement RRF formula: score = Σ 1/(k + rank)\n    2. Combine scores from both systems\n    3. Re-rank by combined score\n    4. Return top 10 results\n    '''\n    pass\n```\n\n## Part 4: Evaluation\n\n```python\nfrom src.evaluation.semantic_search import SemanticSearchEvaluator\n\ndef evaluate_all_systems():\n    '''\n    Evaluate BM25, Vector, and Hybrid systems.\n    \n    TODO:\n    1. Run all systems on test queries\n    2. Compute precision, recall, relevance\n    3. Use LLM-as-a-Judge for semantic assessment\n    4. Create comparison table\n    '''\n    pass\n```\n\n## Part 5: Analysis and Recommendations\n\n'''\nTODO:\n1. Analyze which system performs best overall\n2. Identify query types where each system excels\n3. Provide optimization recommendations\n4. Estimate expected impact of improvements\n'''\n"
+}

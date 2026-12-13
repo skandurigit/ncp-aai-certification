@@ -1,0 +1,50 @@
+# RAG Evaluation Course - Python dependencies
+# Requires Python >= 3.10.
+#
+# Quick setup:
+#   python -m venv .venv && source .venv/bin/activate
+#   python -m pip install -e .
+#
+# Optional extras (heavier / not needed for tests):
+#   pip install -e ".[full]"   # alternate vector stores, local embedding models, viz
+#   pip install -e ".[dev]"    # formatters, linters, type checker
+
+# Data Models and Validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Testing Frameworks
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+hypothesis>=6.82.0
+
+# NVIDIA Platform Integration
+langchain>=0.1.0
+langchain-nvidia-ai-endpoints>=0.1.0
+
+# RAG and Evaluation Frameworks
+ragas>=0.1.0
+llama-index>=0.9.0
+
+# Vector Store (default)
+chromadb>=0.4.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Jupyter and Notebooks
+jupyter>=1.0.0
+jupyterlab>=4.0.0
+ipykernel>=6.25.0
+nbformat>=5.9.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
+tqdm>=4.65.0
+pyyaml>=6.0

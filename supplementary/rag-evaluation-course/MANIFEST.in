@@ -1,0 +1,2 @@
+include requirements.txt
+recursive-include course *.ipynb *.json *.md *.png *.txt

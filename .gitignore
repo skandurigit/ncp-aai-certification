@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Test and notebook caches
+.pytest_cache/
+.ipynb_checkpoints/
+.hypothesis/
+
+# Environment and secrets
+.env
+*.log
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Build artifacts
+build/
+dist/
